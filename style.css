@@ -1,0 +1,1348 @@
+
+/* =====================================================
+   KALKULUS 
+   STYLE UTAMA - KELOMPOK 3
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #4169e1;
+    --primary-dark: #294fc2;
+    --navy: #172554;
+    --navy-light: #223568;
+    --background: #f4f6fc;
+    --white: #ffffff;
+    --text: #202b45;
+    --muted: #74809a;
+    --border: #e5e9f2;
+    --blue-soft: #edf2ff;
+    --purple-soft: #f2efff;
+    --shadow: 0 8px 28px rgba(30, 50, 100, 0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+    width: 100%;
+    height: 76px;
+    background: linear-gradient(120deg, #203b83, #315cb5);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.16);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: white;
+}
+
+.logo h2 span {
+    color: #bcd0ff;
+}
+
+.logo small {
+    display: block;
+    color: #d2ddff;
+    font-size: 10px;
+    margin-top: -2px;
+}
+
+.header-info span {
+    background: rgba(255,255,255,0.14);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 76px;
+    width: 100%;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+    width: 265px;
+    min-width: 265px;
+    min-height: calc(100vh - 76px);
+
+    background: var(--navy);
+    color: white;
+
+    padding: 28px 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    top: 76px;
+    bottom: 0;
+    left: 0;
+
+    overflow-y: auto;
+    z-index: 900;
+}
+
+.sidebar-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #8496c5;
+
+    padding: 5px 14px 18px;
+}
+
+.menu {
+    width: 100%;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #cbd5ee;
+    text-align: left;
+
+    padding: 15px 17px;
+    margin-bottom: 7px;
+
+    border-radius: 13px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.menu span {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+}
+
+.menu:hover {
+    background: rgba(255,255,255,0.09);
+    color: white;
+    transform: translateX(3px);
+}
+
+.menu.active {
+    background: linear-gradient(120deg, #4778ef, #315dca);
+    color: white;
+    box-shadow: 0 7px 18px rgba(37, 91, 205, 0.25);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 25px 13px 8px;
+    color: #8496c5;
+}
+
+.sidebar-footer p {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-footer small {
+    display: block;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+
+/* =====================================================
+   KONTEN UTAMA
+===================================================== */
+
+.content {
+    width: calc(100% - 265px);
+    min-width: 0;
+
+    margin-left: 265px;
+
+    padding: 35px 42px 25px;
+
+    overflow: hidden;
+}
+
+.halaman {
+    display: none;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+
+    animation: pageFade 0.35s ease;
+}
+
+.halaman.aktif {
+    display: block;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   HERO BERANDA
+===================================================== */
+
+.hero {
+    min-height: 355px;
+
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.17), transparent 28%),
+        linear-gradient(120deg, #203b83, #416fe0);
+
+    border-radius: 24px;
+    padding: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+    overflow: hidden;
+
+    color: white;
+    position: relative;
+
+    box-shadow: 0 15px 35px rgba(42, 82, 180, 0.17);
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin-bottom: 13px;
+}
+
+.hero .eyebrow {
+    color: #c9d8ff;
+}
+
+.hero h1 {
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin-bottom: 17px;
+    color: white;
+}
+
+.hero h1 span {
+    color: #bcd0ff;
+}
+
+.hero p {
+    max-width: 580px;
+    color: #e0e8ff;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.hero-visual {
+    width: 240px;
+    min-width: 200px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+.math-card {
+    width: 195px;
+    height: 205px;
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(12px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transform: rotate(5deg);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.math-card span {
+    font-size: 22px;
+    color: #dce6ff;
+}
+
+.math-card h2 {
+    font-size: 75px;
+    line-height: 1.1;
+    color: white;
+}
+
+.math-card p {
+    margin: 0;
+    font-size: 16px;
+    color: white;
+}
+
+.math-decoration {
+    position: absolute;
+    right: -18px;
+    top: -20px;
+    font-size: 43px;
+    color: #bcd0ff;
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.btn-primary,
+.btn-secondary {
+    border: none;
+    border-radius: 11px;
+
+    padding: 13px 22px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+
+    box-shadow: 0 6px 15px rgba(65,105,225,0.2);
+}
+
+.hero .btn-primary {
+    background: white;
+    color: #294fc2;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.hero .btn-primary:hover {
+    background: #eaf0ff;
+    color: #294fc2;
+}
+
+.btn-secondary {
+    background: #edf0f7;
+    color: #52617e;
+}
+
+.btn-secondary:hover {
+    background: #dfe5f2;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 38px 0 20px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.section-heading .eyebrow {
+    display: block;
+}
+
+
+/* =====================================================
+   FEATURE GRID
+===================================================== */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    padding: 22px 19px;
+    min-width: 0;
+
+    box-shadow: var(--shadow);
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #b8c9ff;
+    box-shadow: 0 12px 25px rgba(40,70,140,0.1);
+}
+
+.feature-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 13px;
+    background: var(--blue-soft);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.feature-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   INFO BANNER
+===================================================== */
+
+.info-banner {
+    margin-top: 25px;
+    padding: 25px 28px;
+
+    border-radius: 17px;
+    background: #e9efff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.info-banner h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.info-banner p {
+    font-size: 12px;
+    color: #687794;
+    line-height: 1.8;
+}
+
+.banner-symbol {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+
+/* =====================================================
+   PAGE HEADING
+===================================================== */
+
+.page-heading {
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 7px;
+    color: var(--text);
+}
+
+.page-heading p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   MATERI
+===================================================== */
+
+.materi-card,
+.aturan-card,
+.contoh-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    padding: 26px 29px;
+    margin-bottom: 19px;
+
+    box-shadow: var(--shadow);
+}
+
+.materi-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    background: var(--blue-soft);
+    color: var(--primary);
+
+    border-radius: 11px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 13px;
+}
+
+.materi-card h2,
+.aturan-card h2,
+.contoh-card h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.materi-card h3,
+.contoh-card h3 {
+    font-size: 14px;
+    margin: 20px 0 10px;
+}
+
+.materi-card p,
+.aturan-card p,
+.contoh-card p {
+    font-size: 13px;
+    color: #68748d;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+
+/* =====================================================
+   FORMULA MATEMATIKA
+===================================================== */
+
+.formula-box {
+    background: #f1f4ff;
+    border: 1px solid #e1e8ff;
+
+    border-radius: 13px;
+    padding: 15px 18px;
+
+    margin: 13px 0;
+    overflow-x: auto;
+    color: #243c7a;
+}
+
+.formula-box mjx-container {
+    color: #243c7a !important;
+    max-width: 100%;
+}
+
+.contoh-box,
+.jawaban-box {
+    background: #f7f8fc;
+    border-left: 4px solid var(--primary);
+
+    border-radius: 10px;
+    padding: 17px 20px;
+
+    margin-top: 17px;
+    overflow-x: auto;
+}
+
+.jawaban-box {
+    background: #edf3ff;
+}
+
+.jawaban-box strong,
+.contoh-box strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   ATURAN TURUNAN
+===================================================== */
+
+.aturan-label {
+    display: inline-block;
+
+    background: #eaf0ff;
+    color: var(--primary);
+
+    padding: 6px 11px;
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    margin-bottom: 13px;
+}
+
+
+/* =====================================================
+   KALKULATOR
+===================================================== */
+
+.calculator-card,
+.form-soal-card,
+.daftar-soal-card,
+.latihan-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 27px;
+    margin-bottom: 23px;
+
+    box-shadow: var(--shadow);
+}
+
+.calculator-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.calculator-header h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.calculator-header p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.calculator-icon {
+    width: 47px;
+    height: 47px;
+
+    border-radius: 13px;
+    background: var(--blue-soft);
+
+    color: var(--primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #394763;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid #dce2ef;
+    border-radius: 10px;
+
+    background: #fbfcff;
+    color: var(--text);
+
+    padding: 13px 14px;
+    font-size: 13px;
+
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(65,105,225,0.1);
+    background: white;
+}
+
+.form-group small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.preset-container {
+    margin-bottom: 21px;
+}
+
+.preset-container p {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 11px;
+}
+
+.preset-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.preset-buttons button {
+    border: 1px solid #dce5ff;
+    background: #f1f5ff;
+
+    color: #3c5fba;
+
+    border-radius: 8px;
+    padding: 9px 12px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.preset-buttons button:hover {
+    background: #dfe8ff;
+    border-color: #a9beff;
+}
+
+.calculator-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* =====================================================
+   HASIL KALKULATOR
+===================================================== */
+
+.result {
+    margin-top: 20px;
+    min-width: 0;
+}
+
+.result-empty {
+    background: white;
+    border: 1px dashed #cbd5eb;
+    border-radius: 17px;
+
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.result-empty span {
+    display: block;
+    font-size: 37px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.result-empty h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.result-empty p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.hasil-bagian {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    padding: 20px;
+    margin-bottom: 13px;
+
+    overflow-x: auto;
+}
+
+.hasil-bagian h4 {
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.hasil-bagian p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hasil-bagian mjx-container {
+    max-width: 100%;
+}
+
+.hasil-bagian.error {
+    background: #fff0f0;
+    border-color: #ffd1d1;
+    color: #a52e2e;
+}
+
+.hasil-bagian.error h4 {
+    color: #c03939;
+}
+
+
+/* =====================================================
+   FORM LATIHAN
+===================================================== */
+
+.opsi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 15px;
+}
+
+.pesan-soal {
+    font-size: 12px;
+    margin-top: 13px;
+    color: var(--muted);
+}
+
+.pesan-soal.sukses {
+    color: #168451;
+}
+
+.pesan-soal.error {
+    color: #d04444;
+}
+
+
+/* =====================================================
+   DAFTAR SOAL
+===================================================== */
+
+.badge {
+    background: #eaf0ff;
+    color: var(--primary);
+
+    border-radius: 20px;
+    padding: 7px 12px;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.item-soal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.item-soal:last-child {
+    border-bottom: none;
+}
+
+.item-soal p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.item-soal button {
+    border: none;
+    background: #fff0f0;
+    color: #d34b4b;
+
+    border-radius: 8px;
+    padding: 8px 12px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    flex-shrink: 0;
+}
+
+.item-soal button:hover {
+    background: #ffe0e0;
+}
+
+
+/* =====================================================
+   AREA LATIHAN
+===================================================== */
+
+.kartu-latihan {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    padding: 20px;
+    margin-bottom: 15px;
+
+    background: #fff;
+}
+
+.kartu-latihan h4 {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.kartu-latihan label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 13px;
+    margin-bottom: 8px;
+
+    border: 1px solid #e6eaf3;
+    border-radius: 9px;
+
+    background: #fbfcff;
+
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.kartu-latihan label:hover {
+    background: #edf2ff;
+    border-color: #b7c9ff;
+}
+
+.kartu-latihan input {
+    accent-color: var(--primary);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    margin-top: 45px;
+    padding: 25px 10px;
+
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer h3 {
+    font-size: 15px;
+    color: var(--primary);
+}
+
+.footer p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 5px 0;
+}
+
+.footer small {
+    font-size: 10px;
+    color: #9aa4b9;
+}
+
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .content {
+        padding: 30px 25px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 35px;
+    }
+
+    .hero-visual {
+        width: 190px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE HP
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .header {
+        height: 65px;
+        padding: 0 16px;
+    }
+
+    .logo-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 23px;
+    }
+
+    .logo h2 {
+        font-size: 16px;
+    }
+
+    .logo small {
+        font-size: 9px;
+    }
+
+    .header-info span {
+        font-size: 10px;
+        padding: 7px 11px;
+    }
+
+    .layout {
+        padding-top: 65px;
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 65px;
+        bottom: auto;
+        left: 0;
+
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        height: 62px;
+
+        padding: 7px 10px;
+
+        flex-direction: row;
+        align-items: center;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        gap: 6px;
+    }
+
+    .sidebar-title,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .menu {
+        flex: 0 0 auto;
+        width: auto;
+
+        padding: 11px 13px;
+        margin: 0;
+
+        font-size: 11px;
+        white-space: nowrap;
+        gap: 6px;
+    }
+
+    .menu span {
+        font-size: 15px;
+        width: auto;
+    }
+
+    .content {
+        width: 100%;
+        margin-left: 0;
+
+        padding: 85px 15px 20px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 27px 22px;
+
+        border-radius: 18px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 11px;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .section-heading {
+        margin-top: 29px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .feature-card {
+        padding: 16px 13px;
+    }
+
+    .feature-card h3 {
+        font-size: 13px;
+    }
+
+    .feature-card p {
+        font-size: 10px;
+    }
+
+    .info-banner {
+        padding: 20px;
+    }
+
+    .info-banner h3 {
+        font-size: 14px;
+    }
+
+    .banner-symbol {
+        font-size: 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .page-heading p {
+        font-size: 11px;
+    }
+
+    .materi-card,
+    .aturan-card,
+    .contoh-card,
+    .calculator-card,
+    .form-soal-card,
+    .daftar-soal-card,
+    .latihan-card {
+        padding: 19px 16px;
+    }
+
+    .materi-card h2,
+    .aturan-card h2,
+    .contoh-card h2 {
+        font-size: 17px;
+    }
+
+    .materi-card p,
+    .aturan-card p,
+    .contoh-card p {
+        font-size: 11px;
+    }
+
+    .opsi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-header h2 {
+        font-size: 16px;
+    }
+
+    .preset-buttons button {
+        font-size: 10px;
+    }
+
+    .calculator-actions button {
+        flex: 1;
+    }
+
+    .hasil-bagian {
+        padding: 15px;
+    }
+
+    .hasil-bagian mjx-container {
+        font-size: 90% !important;
+    }
+
+    .item-soal p {
+        font-size: 10px;
+    }
+
+    .footer {
+        margin-top: 30px;
+    }
+
+}
+
+
+/* =====================================================
+   HP KECIL
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .content {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .info-banner {
+        align-items: flex-start;
+    }
+
+}

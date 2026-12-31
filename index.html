@@ -1,0 +1,1159 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kalkulus  | Kelompok 3</title>
+
+    <!-- FONT POPPINS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- KONFIGURASI MATHJAX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+
+    <!-- MATHJAX -->
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+
+<body>
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">∫</span>
+
+            <div>
+                <h2>Kalkulus <span></span></h2>
+                <small>Media Pembelajaran Interaktif</small>
+            </div>
+        </div>
+
+        <div class="header-info">
+            <span>Kelompok 3</span>
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         LAYOUT UTAMA
+    ================================================== -->
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+
+        <nav class="sidebar">
+
+            <div class="sidebar-title">
+                MENU UTAMA
+            </div>
+
+            <button class="menu active"
+                onclick="bukaHalaman('beranda', this)">
+                <span>⌂</span> Beranda
+            </button>
+
+            <button class="menu"
+                onclick="bukaHalaman('materi', this)">
+                <span>▤</span> Materi
+            </button>
+
+            <button class="menu"
+                onclick="bukaHalaman('aturan', this)">
+                <span>∑</span> Aturan Turunan
+            </button>
+
+            <button class="menu"
+                onclick="bukaHalaman('kalkulator', this)">
+                <span>⌗</span> Kalkulator
+            </button>
+
+            <button class="menu"
+                onclick="bukaHalaman('contoh', this)">
+                <span>▧</span> Contoh Soal
+            </button>
+
+            <button class="menu"
+                onclick="bukaHalaman('latihan', this)">
+                <span>✎</span> Latihan
+            </button>
+            <button class="menu" onclick="bukaHalaman('panduan', this)">
+    <span>?</span> Cara Penggunaan
+</button>
+
+            <div class="sidebar-footer">
+                <p>KALKULUS INTERAKTIF</p>
+                <small>Belajar jadi lebih mudah.</small>
+            </div>
+
+        </nav>
+
+
+        <!-- =================================================
+             KONTEN
+        ================================================== -->
+
+        <main class="content">
+
+
+            <!-- =================================================
+                 1. BERANDA
+            ================================================== -->
+
+            <section id="beranda" class="halaman aktif">
+
+                <div class="hero">
+
+                    <div class="hero-content">
+
+                        <span class="eyebrow">
+                            MEDIA PEMBELAJARAN MATEMATIKA
+                        </span>
+
+                        <h1>
+                            Belajar Kalkulus<br>
+                            Jadi Lebih <span>Menyenangkan.</span>
+                        </h1>
+
+                        <p>
+                            Pelajari konsep turunan fungsi aljabar dan
+                            eksponen melalui materi, contoh soal,
+                            serta kalkulator matematika interaktif.
+                        </p>
+
+                        <button class="btn-primary"
+                            onclick="bukaHalaman('materi', document.querySelectorAll('.menu')[1])">
+                            Mulai Belajar →
+                        </button>
+
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="math-card">
+                            <span>f(x)</span>
+                            <h2>∫</h2>
+                            <p>dy / dx</p>
+                            <div class="math-decoration">∑</div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">FITUR PEMBELAJARAN</span>
+
+                    <h2>Jelajahi Materi</h2>
+
+                    <p>
+                        Semua kebutuhan belajar kalkulus tersedia
+                        dalam satu aplikasi.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <div class="feature-card"
+                        onclick="bukaHalaman('materi', document.querySelectorAll('.menu')[1])">
+
+                        <div class="feature-icon">📚</div>
+
+                        <h3>Materi</h3>
+
+                        <p>
+                            Pelajari konsep dasar turunan
+                            fungsi aljabar dan eksponen.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card"
+                        onclick="bukaHalaman('aturan', document.querySelectorAll('.menu')[2])">
+
+                        <div class="feature-icon">∑</div>
+
+                        <h3>Aturan Turunan</h3>
+
+                        <p>
+                            Pahami aturan pangkat, perkalian,
+                            pembagian, dan rantai.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card"
+                        onclick="bukaHalaman('kalkulator', document.querySelectorAll('.menu')[3])">
+
+                        <div class="feature-icon">🧮</div>
+
+                        <h3>Kalkulator</h3>
+
+                        <p>
+                            Masukkan fungsi dan dapatkan
+                            hasil turunannya secara otomatis.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card"
+                        onclick="bukaHalaman('latihan', document.querySelectorAll('.menu')[5])">
+
+                        <div class="feature-icon">✏️</div>
+
+                        <h3>Latihan Soal</h3>
+
+                        <p>
+
+                            Uji pemahaman melalui soal
+                            pilihan ganda.
+                        </p>
+
+                    </div>
+
+                    <div class="feature-card"
+    onclick="bukaHalaman('panduan', document.querySelectorAll('.menu')[6])">
+    <div class="feature-icon">❓</div>
+    <h3>Cara Penggunaan</h3>
+    <p>Lihat langkah memakai materi, kalkulator, dan latihan.</p>
+</div>
+
+                </div>
+
+
+                <div class="info-banner">
+
+                    <div>
+                        <span class="eyebrow">TUJUAN PEMBELAJARAN</span>
+
+                        <h3>Memahami konsep, bukan sekadar menghafal rumus.</h3>
+
+                        <p>
+                            Gunakan materi dan kalkulator untuk
+                            memahami bagaimana proses turunan bekerja.
+                        </p>
+                    </div>
+
+                    <span class="banner-symbol">f'(x)</span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 2. MATERI
+            ================================================== -->
+
+            <section id="materi" class="halaman">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">PEMBELAJARAN</span>
+
+                    <h1>Materi Kalkulus</h1>
+
+                    <p>
+                        Turunan Fungsi Aljabar dan Fungsi Eksponen
+                    </p>
+
+                </div>
+
+
+                <article class="materi-card">
+
+                    <div class="materi-number">01</div>
+
+                    <h2>Pengertian Turunan</h2>
+
+                    <p>
+                        Turunan merupakan konsep dalam kalkulus
+                        yang digunakan untuk mengetahui tingkat
+                        perubahan suatu fungsi terhadap variabelnya.
+                        Turunan juga dapat diartikan sebagai gradien
+                        garis singgung pada suatu kurva.
+                    </p>
+
+                    <div class="formula-box">
+
+                        \[
+                            f'(x)=\lim_{h\to 0}
+                            \frac{f(x+h)-f(x)}{h}
+                        \]
+
+                    </div>
+
+                </article>
+
+
+                <article class="materi-card">
+
+                    <div class="materi-number">02</div>
+
+                    <h2>Turunan Fungsi Aljabar</h2>
+
+                    <p>
+                        Fungsi aljabar merupakan fungsi yang
+                        melibatkan operasi matematika seperti
+                        penjumlahan, pengurangan, perkalian,
+                        pembagian, dan perpangkatan.
+                    </p>
+
+                    <h3>Rumus dasar turunan pangkat</h3>
+
+                    <div class="formula-box">
+
+                        \[
+                            \frac{d}{dx}(x^n)=nx^{n-1}
+                        \]
+
+                    </div>
+
+                    <h3>Contoh</h3>
+
+                    <div class="formula-box">
+
+                        \[
+                            f(x)=x^4
+                        \]
+
+                        \[
+                            f'(x)=4x^3
+                        \]
+
+                    </div>
+
+                </article>
+
+
+                <article class="materi-card">
+
+                    <div class="materi-number">03</div>
+
+                    <h2>Turunan Fungsi Eksponen</h2>
+
+                    <p>
+                        Fungsi eksponen adalah fungsi matematika
+                        yang variabelnya berada pada bagian pangkat.
+                        Fungsi ini sering digunakan untuk
+                        menggambarkan pertumbuhan dan peluruhan.
+                    </p>
+
+                    <h3>Eksponen dengan basis e</h3>
+
+                    <div class="formula-box">
+
+                        \[
+                            \frac{d}{dx}(e^x)=e^x
+                        \]
+
+                    </div>
+
+                    <h3>Eksponen dengan basis a</h3>
+
+                    <div class="formula-box">
+
+                        \[
+                            \frac{d}{dx}(a^x)=a^x\ln(a)
+                        \]
+
+                    </div>
+
+                    <h3>Eksponen dengan fungsi di dalam pangkat</h3>
+
+                    <div class="formula-box">
+
+                        \[
+                            \frac{d}{dx}(e^{g(x)})
+                            =g'(x)e^{g(x)}
+                        \]
+
+                    </div>
+
+                    <div class="formula-box">
+
+                        \[
+                            \frac{d}{dx}(a^{g(x)})
+                            =g'(x)a^{g(x)}\ln(a)
+                        \]
+
+                    </div>
+
+                    <p>
+                        Dengan ketentuan basis eksponen
+                        \(a>0\).
+                    </p>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 3. ATURAN TURUNAN
+            ================================================== -->
+
+            <section id="aturan" class="halaman">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">RUMUS MATEMATIKA</span>
+
+                    <h1>Aturan Turunan</h1>
+
+                    <p>
+                        Empat aturan penting untuk menyelesaikan
+                        berbagai bentuk fungsi.
+                    </p>
+
+                </div>
+
+
+                <article class="aturan-card">
+
+                    <span class="aturan-label">RULE 01</span>
+
+                    <h2>Aturan Pangkat</h2>
+
+                    <p>
+                        Pangkat diturunkan ke depan sebagai koefisien,
+                        kemudian pangkat dikurangi satu.
+                    </p>
+
+                    <div class="formula-box">
+
+                        \[
+                            \frac{d}{dx}(x^n)=nx^{n-1}
+                        \]
+
+                    </div>
+
+                    <div class="contoh-box">
+
+                        <strong>Contoh:</strong>
+
+                        \[
+                            f(x)=x^5
+                        \]
+
+                        \[
+                            f'(x)=5x^4
+                        \]
+
+                    </div>
+
+                </article>
+
+
+                <article class="aturan-card">
+
+                    <span class="aturan-label">RULE 02</span>
+
+                    <h2>Aturan Perkalian</h2>
+
+                    <p>
+                        Digunakan ketika dua fungsi dikalikan.
+                    </p>
+
+                    <div class="formula-box">
+
+                        \[
+                            (uv)'=u'v+uv'
+                        \]
+
+                    </div>
+
+                    <div class="contoh-box">
+
+                        <strong>Contoh:</strong>
+
+                        \[
+                            f(x)=x^2e^x
+                        \]
+
+                        \[
+                            f'(x)=2xe^x+x^2e^x
+                        \]
+
+                    </div>
+
+                </article>
+
+
+                <article class="aturan-card">
+
+                    <span class="aturan-label">RULE 03</span>
+
+                    <h2>Aturan Pembagian</h2>
+
+                    <p>
+                        Digunakan ketika satu fungsi dibagi
+                        dengan fungsi lainnya.
+                    </p>
+
+                    <div class="formula-box">
+
+                        \[
+                            \left(\frac{u}{v}\right)'
+                            =
+                            \frac{u'v-uv'}{v^2}
+                        \]
+
+                    </div>
+
+                    <div class="contoh-box">
+
+                        <strong>Contoh:</strong>
+
+                        \[
+                            f(x)=\frac{x^2}{x+1}
+                        \]
+
+                        \[
+                            f'(x)=
+                            \frac{2x(x+1)-x^2}{(x+1)^2}
+                        \]
+
+                    </div>
+
+                </article>
+
+
+                <article class="aturan-card">
+
+                    <span class="aturan-label">RULE 04</span>
+
+                    <h2>Aturan Rantai</h2>
+
+                    <p>
+                        Digunakan ketika suatu fungsi berada
+                        di dalam fungsi lainnya.
+                    </p>
+
+                    <div class="formula-box">
+
+                        \[
+                            (f(g(x)))'=f'(g(x))g'(x)
+                        \]
+
+                    </div>
+
+                    <div class="contoh-box">
+
+                        <strong>Contoh:</strong>
+
+                        \[
+                            f(x)=e^{x^2+3x}
+                        \]
+
+                        \[
+                            f'(x)=(2x+3)e^{x^2+3x}
+                        \]
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 4. KALKULATOR
+            ================================================== -->
+
+            <section id="kalkulator" class="halaman">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">PERHITUNGAN OTOMATIS</span>
+
+                    <h1>Kalkulator Turunan</h1>
+
+                    <p>
+                        Masukkan fungsi matematika untuk menghitung
+                        turunan pertama dan kedua.
+                    </p>
+
+                </div>
+
+
+                <div class="calculator-card">
+
+                    <div class="calculator-header">
+
+                        <div>
+                            <h2>Analisis Fungsi</h2>
+                            <p>Masukkan fungsi f(x) di bawah ini.</p>
+                        </div>
+
+                        <span class="calculator-icon">ƒx</span>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="fungsiInput">
+                            Fungsi f(x)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fungsiInput"
+                            placeholder="Contoh: e^(x^2 + 3*x)"
+                            autocomplete="off"
+                        >
+
+                        <small>
+                            Gunakan tanda * untuk perkalian dan ^
+                            untuk pangkat.
+                        </small>
+
+                    </div>
+
+
+                    <div class="preset-container">
+
+                        <p>Contoh fungsi:</p>
+
+                        <div class="preset-buttons">
+
+                            <button type="button"
+                                onclick="isiContoh('3*x^4 - 2*x^2 + 5')">
+                                3x⁴ - 2x² + 5
+                            </button>
+
+                            <button type="button"
+                                onclick="isiContoh('e^(x^2 + 3*x)')">
+                                e^(x² + 3x)
+                            </button>
+
+                            <button type="button"
+                                onclick="isiContoh('2^(x^2 + 3*x)')">
+                                2^(x² + 3x)
+                            </button>
+
+                            <button type="button"
+                                onclick="isiContoh('x^2 * exp(x)')">
+                                x² · eˣ
+                            </button>
+
+                            <button type="button"
+                                onclick="isiContoh('exp(x)/x')">
+                                eˣ / x
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="titikA">
+                            Titik evaluasi (x = a)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="titikA"
+                            value="2"
+                            step="any"
+                        >
+
+                    </div>
+
+
+                    <div class="calculator-actions">
+
+                        <button
+                            type="button"
+                            class="btn-primary"
+                            onclick="hitungTurunan()">
+
+                            Hitung Turunan
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            onclick="resetKalkulator()">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div id="hasil" class="result">
+
+                    <div class="result-empty">
+
+                        <span>∑</span>
+
+                        <h3>Hasil akan muncul di sini</h3>
+
+                        <p>
+                            Masukkan fungsi kemudian tekan
+                            tombol Hitung Turunan.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 5. CONTOH SOAL
+            ================================================== -->
+
+            <section id="contoh" class="halaman">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">PEMBAHASAN</span>
+
+                    <h1>Contoh Soal</h1>
+
+                    <p>
+                        Pelajari proses penyelesaian turunan
+                        fungsi secara bertahap.
+                    </p>
+
+                </div>
+
+
+                <article class="contoh-card">
+
+                    <span class="aturan-label">CONTOH 01</span>
+
+                    <h2>Turunan Fungsi Aljabar</h2>
+
+                    <p>
+                        Tentukan turunan pertama dari fungsi:
+                    </p>
+
+                    \[
+                        f(x)=3x^4-2x^2+5
+                    \]
+
+                    <h3>Penyelesaian</h3>
+
+                    <p>Gunakan aturan pangkat:</p>
+
+                    \[
+                        f'(x)=3(4x^{3})-2(2x)+0
+                    \]
+
+                    \[
+                        f'(x)=12x^3-4x
+                    \]
+
+                    <div class="jawaban-box">
+                        <strong>Jawaban akhir:</strong>
+
+                        \[
+                            \boxed{f'(x)=12x^3-4x}
+                        \]
+                    </div>
+
+                </article>
+
+
+                <article class="contoh-card">
+
+                    <span class="aturan-label">CONTOH 02</span>
+
+                    <h2>Turunan Fungsi Eksponen</h2>
+
+                    <p>
+                        Tentukan turunan pertama dari:
+                    </p>
+
+                    \[
+                        f(x)=e^{x^2+3x}
+                    \]
+
+                    <h3>Penyelesaian</h3>
+
+                    <p>
+                        Misalkan fungsi pangkat bagian dalam:
+                    </p>
+
+                    \[
+                        g(x)=x^2+3x
+                    \]
+
+                    \[
+                        g'(x)=2x+3
+                    \]
+
+                    <p>
+                        Gunakan aturan rantai:
+                    </p>
+
+                    \[
+                        f'(x)=g'(x)e^{g(x)}
+                    \]
+
+                    \[
+                        f'(x)=(2x+3)e^{x^2+3x}
+                    \]
+
+                    <div class="jawaban-box">
+                        <strong>Jawaban akhir:</strong>
+
+                        \[
+                            \boxed{f'(x)=(2x+3)e^{x^2+3x}}
+                        \]
+                    </div>
+
+                </article>
+
+
+                <article class="contoh-card">
+
+                    <span class="aturan-label">CONTOH 03</span>
+
+                    <h2>Aturan Perkalian</h2>
+
+                    <p>
+                        Tentukan turunan pertama:
+                    </p>
+
+                    \[
+                        f(x)=x^2e^x
+                    \]
+
+                    <h3>Penyelesaian</h3>
+
+                    \[
+                        u=x^2,\quad v=e^x
+                    \]
+
+                    \[
+                        u'=2x,\quad v'=e^x
+                    \]
+
+                    \[
+                        f'(x)=u'v+uv'
+                    \]
+
+                    \[
+                        f'(x)=2xe^x+x^2e^x
+                    \]
+
+                    <div class="jawaban-box">
+                        <strong>Jawaban akhir:</strong>
+
+                        \[
+                            \boxed{f'(x)=2xe^x+x^2e^x}
+                        \]
+                    </div>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 6. LATIHAN SOAL
+            ================================================== -->
+
+            <section id="latihan" class="halaman">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">UJI PEMAHAMAN</span>
+
+                    <h1>Latihan Soal</h1>
+
+                    <p>
+                        Kerjakan soal untuk menguji pemahaman
+                        materi turunan.
+                    </p>
+
+                </div>
+
+
+                <!-- FORM TAMBAH SOAL -->
+
+                <div class="form-soal-card">
+
+                    <div class="calculator-header">
+
+                        <div>
+                            <h2>Tambah Soal</h2>
+
+                            <p>
+                                Buat soal pilihan ganda sendiri.
+                            </p>
+                        </div>
+
+                        <span class="calculator-icon">＋</span>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="inputPertanyaan">
+                            Pertanyaan
+                        </label>
+
+                        <textarea
+                            id="inputPertanyaan"
+                            rows="3"
+                            placeholder="Masukkan pertanyaan..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="opsi-grid">
+
+                        <div class="form-group">
+
+                            <label for="opsiA">Pilihan A</label>
+
+                            <input
+                                type="text"
+                                id="opsiA"
+                                placeholder="Jawaban A"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="opsiB">Pilihan B</label>
+
+                            <input
+                                type="text"
+                                id="opsiB"
+                                placeholder="Jawaban B"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="opsiC">Pilihan C</label>
+
+                            <input
+                                type="text"
+                                id="opsiC"
+                                placeholder="Jawaban C"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="opsiD">Pilihan D</label>
+
+                            <input
+                                type="text"
+                                id="opsiD"
+                                placeholder="Jawaban D"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="jawabanBenar">
+                            Kunci Jawaban
+                        </label>
+
+                        <select id="jawabanBenar">
+
+                            <option value="A">A</option>
+
+                            <option value="B">B</option>
+
+                            <option value="C">C</option>
+
+                            <option value="D">D</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        onclick="tambahSoal()">
+
+                        + Tambahkan Soal
+
+                    </button>
+
+
+                    <p id="pesanSoal" class="pesan-soal"></p>
+
+                </div>
+
+
+                <!-- DAFTAR SOAL -->
+
+                <div class="daftar-soal-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Daftar Soal</h2>
+
+                            <p>
+                                Soal yang tersedia di aplikasi.
+                            </p>
+                        </div>
+
+                        <span id="jumlahSoal" class="badge">
+                            0 soal
+                        </span>
+
+                    </div>
+
+                    <div id="daftarSoal" class="daftar-soal"></div>
+
+                </div>
+
+
+                <!-- AREA LATIHAN -->
+
+                <div class="latihan-card">
+
+                    <div class="section-heading">
+
+                        <h2>Kerjakan Latihan</h2>
+
+                        <p>
+                            Pilih salah satu jawaban yang menurutmu benar.
+                        </p>
+
+                    </div>
+
+                    <div id="areaLatihan"></div>
+
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        onclick="periksaJawaban()">
+
+                        Periksa Semua Jawaban
+
+                    </button>
+
+
+                    <div id="feedback" class="result"></div>
+
+                </div>
+
+            </section>
+<section id="panduan" class="halaman">
+    <div class="page-heading">
+        <span class="eyebrow">PANDUAN</span>
+        <h2>Cara Penggunaan</h2>
+    </div>
+    <div style="background:#fff; color:#1e293b; border-radius:18px; padding:24px 28px; line-height:2">
+        <h3>Kalkulator</h3>
+        <ol style="padding-left:20px">
+            <li>Buka menu Kalkulator.</li>
+            <li>Ketik fungsi, misalnya x^2 * exp(x).</li>
+            <li>Centang turunan kedua jika perlu.</li>
+            <li>Klik Turunkan, lalu baca langkahnya.</li>
+        </ol>
+        <h3>Latihan</h3>
+        <ol style="padding-left:20px">
+            <li>Buka menu Latihan.</li>
+            <li>Pilih jawaban, lalu periksa nilainya.</li>
+            <li>Untuk menambah soal, isi form lalu simpan.</li>
+        </ol>
+    </div>
+</section>
+
+            <!-- =================================================
+                 FOOTER
+            ================================================== -->
+
+            <footer class="footer">
+
+                <h3>Kalkulus </h3>
+
+                <p>
+                    Media Pembelajaran Kalkulus Interaktif
+                </p>
+
+                <small>
+                    Kelompok 3 | Teknik Komputer
+                </small>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- =================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@14.8.1/lib/browser/math.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
