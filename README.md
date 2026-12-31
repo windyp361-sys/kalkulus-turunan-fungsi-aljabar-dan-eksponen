@@ -1,0 +1,1 @@
+# kalkulus-turunan-fungsi-aljabar-dan-eksponen
